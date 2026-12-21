@@ -6,7 +6,7 @@ import 'package:flutter_app_day1/screens/splash_screen.dart';
 void main() {
   runApp(const MyApp());
 }
-
+//day 1
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
