@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app_day1/screens/layout_lab_screen.dart';
 import 'package:flutter_app_day1/screens/menu_screen.dart';
+import 'package:flutter_app_day1/screens/ui_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
