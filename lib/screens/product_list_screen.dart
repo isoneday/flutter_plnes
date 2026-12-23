@@ -201,10 +201,17 @@ class _ProductListScreenState extends State<ProductListScreen> {
         ),
       );
     }
-    return RefreshIndicator(child: ListView.builder(
-      itemBuilder: (context,index){
-        final product= products[index];
-        return ProductCard(product: product, onTap: onTap)
-      }), onRefresh: loadProducts);
+    return RefreshIndicator(
+      onRefresh: loadProducts,
+      child: ListView.builder(
+        physics: AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(16, 15, 16, 50),
+        itemCount: products.length,
+        itemBuilder: (context, index) {
+          final product = products[index];
+          return ProductCard(product: product, onTap: () {});
+        },
+      ),
+    );
   }
 }
