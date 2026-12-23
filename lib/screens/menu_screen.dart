@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app_day1/screens/dashboard_screen.dart';
 import 'package:flutter_app_day1/screens/imagepicker_screen.dart';
 import 'package:flutter_app_day1/screens/labs_home.dart';
 import 'package:flutter_app_day1/screens/profile_screen.dart';
@@ -79,12 +80,12 @@ class MenuScreen extends StatelessWidget {
                     SizedBox(height: 20),
                     _menu(
                       cardItem(
-                        icon: HugeIcons.strokeRoundedListTodo,
-                        tittle: "Todo",
+                        icon: HugeIcons.strokeRoundedDashboardCircle,
+                        tittle: "Dashboard",
                         subTitle: "Homework, Design",
                         detail: "4 items",
                         colorIcon: Colors.yellow.shade200,
-                        screen: UiScreen(),
+                        screen: DashboardScreen(),
                         context: context,
                       ),
 
