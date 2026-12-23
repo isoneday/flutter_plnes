@@ -15,11 +15,11 @@ class UiScreen extends StatefulWidget {
 class _UiScreenState extends State<UiScreen> {
   int selectedIndex = 0;
 
-  static const screens = <Widget>[
-    LoginScreen(),
+  static final screens = <Widget>[
+    const LoginScreen(),
     DashboardScreen(),
-    ProfileScreen(),
-    DataEntryScreen(),
+    const ProfileScreen(),
+    const DataEntryScreen(),
   ];
 
   static const labels = ['Login', 'Dashboard', 'Profile', 'Data Entry'];

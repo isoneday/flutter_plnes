@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app_day1/models/product.dart';
+import 'package:flutter_app_day1/screens/product_detail_screen.dart';
 
 import '../widgets/metric_card.dart';
 import '../widgets/metric_grid.dart';
@@ -6,7 +8,12 @@ import '../widgets/section_card.dart';
 import '../widgets/status_label.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key});
+  final demoProduct = Product(
+    name: "Laptop",
+    currentStock: 20,
+    minimumStock: 10,
+  );
+  DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +23,17 @@ class DashboardScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            FilledButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ProductDetailScreen(product: demoProduct,),
+                  ),
+                );
+              },
+              child: Text("Open Demo Product"),
+            ),
             Text(
               'Field Service Summary',
               style: Theme.of(
