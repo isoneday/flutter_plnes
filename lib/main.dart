@@ -1,25 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app_day1/screens/home_screen.dart';
-import 'package:flutter_app_day1/screens/menu_screen.dart';
 import 'package:flutter_app_day1/screens/splash_screen.dart';
 
-void main() {
-  runApp(const MyApp());
-}
-//day 1
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+import 'screens/ui_screen.dart';
+import 'theme/app_theme.dart';
 
-  // This widget is the root of your application.
+void main() {
+  runApp(
+    const MyApp(),
+  );
+}
+
+class MyApp
+    extends StatelessWidget {
+  const MyApp({
+    super.key,
+  });
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(
+    BuildContext context,
+  ) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: SplashScreen(),
+      debugShowCheckedModeBanner:
+          false,
+      theme:
+          AppTheme.light(),
+      home:
+          const SplashScreen(),
     );
   }
 }

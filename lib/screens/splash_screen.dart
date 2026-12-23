@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app_day1/screens/layout_lab_screen.dart';
+import 'package:flutter_app_day1/screens/login_screen.dart';
 import 'package:flutter_app_day1/screens/menu_screen.dart';
+import 'package:flutter_app_day1/screens/ui_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -17,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => MenuScreen()),
+        MaterialPageRoute(builder: (context) => LoginScreen()),
       );
     });
   }
