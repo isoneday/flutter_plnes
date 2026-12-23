@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app_day1/gen/assets.gen.dart';
 import 'package:flutter_app_day1/screens/menu_screen.dart';
+import 'package:flutter_app_day1/storage/app_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,20 +18,40 @@ class _LoginScreenState extends State<LoginScreen> {
   bool obscurePassword = true;
   bool rememberMe = false;
 
-  void submit() {
+  bool savingSession = false;
+
+  Future<void> submit() async {
+    if (savingSession) return;
     final isValid = _formKey.currentState?.validate() ?? false;
 
     if (!isValid) {
       return;
     }
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => MenuScreen()),
-    );
+    setState(() {
+      savingSession = true;
+    });
+    try {
+      await AppPreferences.instance.saveSession();
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => MenuScreen()),
+      );
 
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Login form is valid')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Login form is valid')));
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to save login session $error')),
+      );
+    } finally {
+      setState(() {
+        savingSession = false;
+      });
+    }
   }
 
   @override
