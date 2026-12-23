@@ -3,7 +3,6 @@ import 'package:flutter_app_day1/models/product.dart';
 
 import '../data/product_database.dart';
 
-
 class ProductFormScreen extends StatefulWidget {
   final Product? product;
   final bool asDialog;
@@ -50,6 +49,49 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
     return null;
   }
 
+  Future<void> save() async {
+    if (saving || !(_formKey.currentState?.validate() ?? false)) return;
+
+    setState(() {
+      saving = true;
+      saveError = null;
+    });
+
+    try {
+      final name = nameController.text.trim();
+      final currentStock = int.parse(currentStockController.text.trim());
+      final minimumStock = int.parse(minimumStockController.text.trim());
+      final existing = widget.product;
+      final db = ProductDatabase.instance;
+
+      if (existing == null) {
+        await db.insertProduct(
+          Product(
+            name: name,
+            currentStock: currentStock,
+            minimumStock: minimumStock,
+          ),
+        );
+      } else {
+        final count = await db.updateProduct(
+          existing.copyWith(
+            name: name,
+            currentStock: currentStock,
+            minimumStock: minimumStock,
+          ),
+        );
+        if (count != 1) throw StateError("Product no longer exists");
+      }
+      if(!mounted) return;
+      Navigator.of(context).pop(true);
+    } catch (error) {
+      final message = "save failed: $error";
+      setState(() {
+        saving = false;
+        saveError = widget.asDialog ? message : null;
+      });
+    }
+  }
 
   @override
   void dispose() {
