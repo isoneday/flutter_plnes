@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_app_day1/screens/dashboard_screen.dart';
 import 'package:flutter_app_day1/screens/imagepicker_screen.dart';
 import 'package:flutter_app_day1/screens/labs_home.dart';
+import 'package:flutter_app_day1/screens/product_form_screen.dart';
+import 'package:flutter_app_day1/screens/product_list_screen.dart';
 import 'package:flutter_app_day1/screens/profile_screen.dart';
 import 'package:flutter_app_day1/screens/ui_screen.dart';
 import 'package:hugeicons/hugeicons.dart';
@@ -48,11 +50,11 @@ class MenuScreen extends StatelessWidget {
 
                       cardItem(
                         icon: HugeIcons.strokeRoundedShoppingBag01,
-                        tittle: "Camera",
-                        subTitle: "Broccoli, Apple",
+                        tittle: "Product",
+                        subTitle: "product, item",
                         detail: "4 items",
-                        colorIcon: Colors.red.shade200,
-                        screen: UiScreen(),
+                        colorIcon: const Color.fromRGBO(239, 154, 154, 1),
+                        screen: ProductListScreen(),
                         context: context,
                       ),
                     ),
