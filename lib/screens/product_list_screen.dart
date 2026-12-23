@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_app_day1/data/product_database.dart';
 import 'package:flutter_app_day1/models/product.dart';
+import 'package:flutter_app_day1/screens/product_detail_screen.dart';
 import 'package:flutter_app_day1/screens/product_form_screen.dart';
 import 'package:flutter_app_day1/storage/app_preferences.dart';
 import 'package:flutter_app_day1/widgets/product_card.dart';
@@ -79,7 +80,30 @@ class _ProductListScreenState extends State<ProductListScreen> {
                 SizedBox(width: 12),
                 Text("sort by"),
                 SizedBox(width: 16),
-                Expanded(child: DropdownButton(items: null, onChanged: null)),
+                Expanded(
+                  child: DropdownButton<SortMode>(
+                    value: sortMode,
+                    isExpanded: true,
+                    items: [
+                      DropdownMenuItem(
+                        value: SortMode.name,
+                        child: Text("A-Z", overflow: TextOverflow.ellipsis),
+                      ),
+                      DropdownMenuItem(
+                        value: SortMode.stock,
+                        child: Text(
+                          "Stock (low-high)",
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                    onChanged: initialized && !savingPreference
+                        ? (value) {
+                            if (value != null) setSortMode(value);
+                          }
+                        : null,
+                  ),
+                ),
               ],
             ),
             Divider(height: 1),
@@ -89,8 +113,6 @@ class _ProductListScreenState extends State<ProductListScreen> {
       ),
     );
   }
-
-  Future<void> setLowStockOnly(bool value) async {}
 
   Future<void> addProduct() async {
     final changed = await Navigator.push(
@@ -209,9 +231,58 @@ class _ProductListScreenState extends State<ProductListScreen> {
         itemCount: products.length,
         itemBuilder: (context, index) {
           final product = products[index];
-          return ProductCard(product: product, onTap: () {});
+          return ProductCard(
+            product: product,
+            onTap: () => openDetail(product),
+          );
         },
       ),
     );
+  }
+
+  Future<void> setLowStockOnly(bool value) async {
+    if (savingPreference) return;
+    setState(() => savingPreference = true);
+    try {
+      await AppPreferences.instance.setLowStockOnly(value);
+      if (!mounted) return;
+      setState(() => lowStockOnly = value);
+      await loadProducts();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to save preference: $error')),
+      );
+    } finally {
+      if (mounted) setState(() => savingPreference = false);
+    }
+  }
+
+  Future<void> setSortMode(SortMode value) async {
+    if (savingPreference) return;
+    setState(() => savingPreference = true);
+    try {
+      await AppPreferences.instance.setSortMode(value);
+      if (!mounted) return;
+      setState(() => sortMode = value);
+      await loadProducts();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to save sort preference: $error')),
+      );
+    } finally {
+      if (mounted) setState(() => savingPreference = false);
+    }
+  }
+
+  Future<void> openDetail(Product product) async {
+    final changed = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ProductDetailScreen(product: product),
+      ),
+    );
+    if (changed == true && mounted) await loadProducts();
   }
 }
